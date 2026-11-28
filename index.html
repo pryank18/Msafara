@@ -109,7 +109,8 @@
   .lang-switch label { margin: 0 0 6px; font-size: 11px; text-transform: none; color: var(--text-muted); }
   .lang-switch select { font-size: 13px; padding: 6px 8px; }
   main { flex: 1; padding: 34px 42px 60px; max-width: 1140px; }
-  h1 { font-size: 23px; font-weight: 650; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h1, h2.view-title { font-size: 23px; font-weight: 650; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sr-h1 { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   h2 { font-size: 16px; font-weight: 600; }
   .subtitle { color: var(--text-muted); font-size: 14px; margin: 0 0 26px; max-width: 620px; line-height: 1.5; }
   .panel { display: none; animation: fadeUp 0.25s ease; }
@@ -250,6 +251,7 @@
     .ev-table-wrap tr.ev-sub td:first-child { padding-left: 14px; }
   }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Msafara", "url": "https://pryank18.github.io/Msafara/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "description": "Msafara is a multi-agent AI platform that automates vendor coordination for tour operators and DMCs: drafting requests, following up on silence and negotiating with vendors. Live demo by Pryank Wadhera.", "creator": {"@type": "Person", "@id": "https://pryank18.github.io/#person", "name": "Pryank Wadhera", "url": "https://pryank18.github.io/"}}</script>
 </head>
 <body dir="ltr">
 <nav>
@@ -277,8 +279,9 @@
   </div>
 </nav>
 <main>
+  <h1 class="sr-h1">Msafara: multi-agent vendor coordination for tour operators and DMCs</h1>
   <div class="panel active" id="panel-queue">
-    <h1 data-i18n="queue_title">Open requests</h1>
+    <h2 class="view-title" data-i18n="queue_title">Open requests</h2>
     <p class="subtitle" data-i18n="queue_subtitle">Every vendor request, current status, last updated.</p>
     <div class="stats-strip" id="stats-strip"></div>
     <div id="queue-actions" style="margin-bottom: 18px;">
@@ -295,7 +298,7 @@
     <div id="queue-empty" class="empty" style="display:none;" data-i18n="queue_empty">No requests yet — create one under New Request.</div>
   </div>
   <div class="panel" id="panel-new">
-    <h1 data-i18n="new_title">New vendor request</h1>
+    <h2 class="view-title" data-i18n="new_title">New vendor request</h2>
     <p class="subtitle" data-i18n="new_subtitle">Draft and send a request to a single vendor.</p>
     <div class="card">
       <label data-i18n="f_vendor_name">Vendor name</label><input id="nr-vendor-name" placeholder="e.g. Amara">
@@ -322,7 +325,7 @@
     </div>
   </div>
   <div class="panel" id="panel-sourcing">
-    <h1 data-i18n="sourcing_title">New competitive sourcing</h1>
+    <h2 class="view-title" data-i18n="sourcing_title">New competitive sourcing</h2>
     <p class="subtitle" data-i18n="sourcing_subtitle">Send the same need to several vendors and compare responses.</p>
     <div class="card">
       <label data-i18n="f_category">Category</label>
@@ -346,7 +349,7 @@
     </div>
   </div>
   <div class="panel" id="panel-compare">
-    <h1 data-i18n="compare_title">Compare sourcing responses</h1>
+    <h2 class="view-title" data-i18n="compare_title">Compare sourcing responses</h2>
     <p class="subtitle" data-i18n="compare_subtitle">See who's responded and how they rank on price.</p>
     <div class="compare-picker">
       <select id="sourcing-picker" onchange="loadCompare()"></select>
@@ -354,7 +357,7 @@
     <div id="compare-results"></div>
   </div>
   <div class="panel" id="panel-vendors">
-    <h1 data-i18n="vendors_title">Vendor directory</h1>
+    <h2 class="view-title" data-i18n="vendors_title">Vendor directory</h2>
     <p class="subtitle" data-i18n="vendors_subtitle">Builds itself from usage — every vendor you've contacted, with a live confirm rate.</p>
     <table>
       <thead><tr>
@@ -366,7 +369,7 @@
     <div id="vendors-empty" class="empty" style="display:none;" data-i18n="vendors_empty">No vendors yet — they're added automatically the first time you send a request.</div>
   </div>
   <div class="panel" id="panel-proposal">
-    <h1 data-i18n="proposal_title">Generate client proposal</h1>
+    <h2 class="view-title" data-i18n="proposal_title">Generate client proposal</h2>
     <p class="subtitle" data-i18n="proposal_subtitle">Pick confirmed requests to include — pulls the actual agreed rates into a downloadable document.</p>
     <div class="card" style="max-width: 640px;">
       <label data-i18n="f_trip_title">Trip title</label><input id="pp-trip-title" placeholder="Kilimanjaro & Zanzibar — 12 pax">
@@ -377,7 +380,7 @@
     </div>
   </div>
   <div class="panel" id="panel-how">
-    <h1 data-i18n="how_title">What's automated, what's you</h1>
+    <h2 class="view-title" data-i18n="how_title">What's automated, what's you</h2>
     <p class="subtitle" data-i18n="how_subtitle">A clear line between what this platform does on its own and what still needs a person — nothing runs unsupervised where judgment actually matters.</p>
     <div class="split">
       <div class="split-col automated">
@@ -412,7 +415,7 @@
   </div>
   <div class="panel" id="panel-evals" dir="ltr">
 <!-- EVALS:START -->
-    <h1>LLM agents vs the rules engine</h1>
+    <h2 class="view-title">LLM agents vs the rules engine</h2>
     <p class="subtitle">100 synthetic trips: 25 core plus 75 written to break things. Same simulated vendors, same checks, same judge for both columns.
     The agents read and decide; code enforces the limits and a person approves every message.</p>
     <div class="stats-strip ev-kpis"><div class="stat-card accent-success"><div class="num">100%</div><div class="label">task completion<br>rules engine: <b>86.0%</b></div></div><div class="stat-card accent-success"><div class="num">0</div><div class="label">price-limit violations<br>rules engine: <b>4</b></div></div><div class="stat-card accent-info"><div class="num">0</div><div class="label">sends without approval<br>of 1,183 messages</div></div><div class="stat-card accent-success"><div class="num">1.00</div><div class="label">escalation recall<br>rules engine: <b>0.90</b></div></div><div class="stat-card accent-warn"><div class="num">$0.012</div><div class="label">model cost per trip<br>74 s, 32.7 calls</div></div></div>
@@ -453,7 +456,7 @@
 <!-- EVALS:END -->
   </div>
   <div class="panel" id="panel-status">
-    <h1 data-i18n="status_title">System status</h1>
+    <h2 class="view-title" data-i18n="status_title">System status</h2>
     <p class="subtitle" data-i18n="status_subtitle">What's actually wired up versus running in mock mode.</p>
     <div class="status-strip" id="status-strip"></div>
     <p class="subtitle" style="max-width: 560px;" data-i18n="status_note">Mock mode uses rule-based stand-ins for drafting and parsing so the platform runs without an API key. Set the LLM API key and the SMTP_* and IMAP_* environment variables to make dispatch and inbox polling real.</p>
